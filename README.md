@@ -2,7 +2,7 @@
 
 Keep `base`, `protocol`, `hvm` and this repository as sibling directories.
 The mainnet profile accepts address versions 0, 1 and 5 independently of the Cargo working directory.
-The node's `mainnet` crate lives in `fullnodenext/mainnet` and assembles the
+The node's `mainnet` crate lives in `fullnode/mainnet` and assembles the
 chain. This workspace contains the parts shared with offline applications.
 
 | Package | Responsibility | Dependency boundary |
@@ -20,7 +20,7 @@ The [execution table](exec-params/src/lib.rs) derives the VM fee floor and its r
 
 ## Verify headers offline
 
-Depend directly on [mainnet-headers](headers/Cargo.toml) for standalone use. The [independent example](examples/check-header/src/main.rs) takes two hex intros, the verification time and, after activation, an anchor hex intro. It requires no fullnodenext checkout. Existing node consumers can still enable `mainnet/headers` and call `mainnet::headers::verify_header`. Both paths use the same [verification code](headers/src/headers.rs). The node passes its cached block hash to the staged claim and target checks.
+Depend directly on [mainnet-headers](headers/Cargo.toml) for standalone use. The [independent example](examples/check-header/src/main.rs) takes two hex intros, the verification time and, after activation, an anchor hex intro. It requires no fullnode checkout. Existing node consumers can still enable `mainnet/headers` and call `mainnet::headers::verify_header`. Both paths use the same [verification code](headers/src/headers.rs). The node passes its cached block hash to the staged claim and target checks.
 
 ```sh
 cargo run --manifest-path examples/check-header/Cargo.toml -- "$PARENT_HEX" "$HEADER_HEX" "$TIME_SECONDS" "$ANCHOR_HEX"
@@ -37,7 +37,7 @@ workspaces and omits utility crates.
 
 ```mermaid
 flowchart TD
-  F[fullnode] --> M[mainnet in fullnodenext]
+  F[fullnode] --> M[mainnet in fullnode]
   F -->|http-api| A[fullnode-api]
   F -->|mining| R[miner]
   A --> N[node-api]
@@ -77,15 +77,15 @@ flowchart TD
 
 ## Migrating local consumers
 
-- Move the `x16rs` dependency from `fullnodenext/x16rs` to `mainnet/x16rs`.
+- Move the `x16rs` dependency from `fullnode/x16rs` to `mainnet/x16rs`.
   Keep existing `cx16rs` forwarding for host builds.
 
-- Replace `fullnodenext/params` with `mainnet/params`. Import VM rules from
+- Replace `fullnode/params` with `mainnet/params`. Import VM rules from
   `mainnet-exec-params`. Node-specific admission and bidding policy stay with the node.
 - Point `server` at package `hacash-api` under `base/api`, and `api` at package
   `node-api` under `kit/api`. Import `api_service::ChainQuery` or
   `node_api::ChainQuery` to use chain-specific methods on `Query`.
-- The `hvm-api` package now lives at `fullnodenext/hvm-api` and can be used
+- The `hvm-api` package now lives at `fullnode/hvm-api` and can be used
   without a transaction pool or node routes.
 - Import `MAINNET_INSCRIPTION_RULES`, `MAINNET_DIAMOND_MINT_RULES` and
   `MAINNET_ASSET_RULES` from `hacash_params`. Their types and historical wire
