@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["mint-params", "headers", "x16rs", "params", "tx", "exec-params"]
+
+[workspace.package]
+version = "1.5.0"
+edition = "2021"

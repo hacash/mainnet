@@ -1,0 +1,20 @@
+[package]
+name = "hacash-params"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+actions = ["dep:vmwire"]
+
+[dependencies]
+mainnet-mint-params = { path = "../mint-params" }
+chain-policy = { path = "../../protocol/policy" }
+hvm-address = { path = "../../hvm/address" }
+base = { path = "../../protocol/base" }
+protocol = { path = "../../protocol/protocol" }
+vmwire = { path = "../../hvm/wire", default-features = false, features = ["actions"], optional = true }
+
+[dev-dependencies]
+field = { path = "../../protocol/field" }
+sys = { path = "../../protocol/sys" }

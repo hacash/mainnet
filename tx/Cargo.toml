@@ -1,0 +1,15 @@
+[package]
+name = "mainnet-tx"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+chain-policy = { path = "../../protocol/policy" }
+sys = { path = "../../protocol/sys" }
+field = { path = "../../protocol/field" }
+base = { path = "../../protocol/base" }
+protocol = { path = "../../protocol/protocol" }
+hacash-params = { path = "../params", features = ["actions"] }
+
+[dev-dependencies]
+fixtures = { path = "../../protocol/fixtures" }

@@ -1,0 +1,10 @@
+[package]
+name = "mainnet-exec-params"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+hacash-params = { path = "../params" }
+base = { path = "../../protocol/base" }
+protocol = { path = "../../protocol/protocol" }
+hvm = { path = "../../hvm", default-features = false }

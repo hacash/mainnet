@@ -1,0 +1,15 @@
+[package]
+name = "check-header"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[features]
+cx16rs = ["mainnet-headers/cx16rs"]
+
+[dependencies]
+mainnet-headers = { path = "../../headers" }
+sys = { package = "hacash-sys", path = "../../../base/sys" }

@@ -1,0 +1,7 @@
+[package]
+name = "mainnet-mint-params"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+base = { path = "../../protocol/base" }

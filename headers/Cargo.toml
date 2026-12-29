@@ -1,0 +1,17 @@
+[package]
+name = "mainnet-headers"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["verify"]
+verify = ["dep:num-bigint", "dep:mainnet-mint-params", "dep:base"]
+cx16rs = ["x16rs/cx16rs"]
+
+[dependencies]
+base = { path = "../../protocol/base", optional = true }
+mainnet-mint-params = { path = "../mint-params", optional = true }
+num-bigint = { version = "0.4", optional = true }
+field = { path = "../../protocol/field", default-features = false }
+sys = { path = "../../protocol/sys", default-features = false }
+x16rs = { path = "../x16rs" }
