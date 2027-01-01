@@ -85,23 +85,20 @@ pub fn execution_params() -> ParamTable {
     table
 }
 
-fn diamond_flags() -> base::upgrade::UpgradeFlags {
-    use protocol::mainnet::params::UPGRADE_DIAMOND_FORM;
-    base::upgrade::UpgradeFlags(DIAMOND_FORM_FLAG).with(UPGRADE_DIAMOND_FORM)
-}
-
-/// Current execution features for new networks without historical pauses.
+/// New derived networks keep the address index and have no historical pauses.
 pub fn current_flags() -> base::upgrade::UpgradeFlags {
-    diamond_flags().with(hvm::UPGRADE_FITSH_OPCODES)
+    base::upgrade::UpgradeFlags(DIAMOND_FORM_FLAG).with(hvm::UPGRADE_FITSH_OPCODES)
 }
 
 /// One mainnet activation schedule shared by the node and offline execution tools.
 pub fn flags_at(height: u64) -> base::upgrade::UpgradeFlags {
     let [from, until] = FITSH_OPCODES_DISABLED_WINDOW;
+    // The mainnet node selects its address index separately for each store.
+    let flags = base::upgrade::UpgradeFlags(0);
     if (from..until).contains(&height) {
-        diamond_flags()
+        flags
     } else {
-        current_flags()
+        flags.with(hvm::UPGRADE_FITSH_OPCODES)
     }
 }
 

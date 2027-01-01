@@ -126,8 +126,7 @@ pub const TEX_REPEAT_DISABLED_WINDOW: [u64; 2] = [800_000, 802_500];
 /// `FITSH_OPCODES_DISABLE_{FROM,UNTIL}_HEIGHT`).
 pub const FITSH_OPCODES_DISABLED_WINDOW: [u64; 2] = [800_000, 802_500];
 
-/// Consensus-flag mask that enables named-diamond owned-list maintenance
-/// (old `MAINNET_PARAMS.protocol.diamond_form_flag`).
+/// Execution flag for the optional local address-to-HACD index.
 pub const DIAMOND_FORM_FLAG: u64 = 1;
 /// Upper bound of the diamonds one `DiaPay` may commit (old
 /// `tex_diamond_pay_max`).
